@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#070c18">
+  <meta name="description" content="霓虹防线：驾驭机群，横移拦截、破阵觉醒，挑战三座城市的守门核心。">
+  <title>霓虹防线 · NEON BREACH</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="ui.css">
+  <script defer src="engine.js"></script>
+  <script defer src="game.js"></script>
+  <script defer src="input.js"></script>
+</head>
+<body>
+<main id="shell" data-state="menu">
+  <canvas id="field" tabindex="-1" aria-label="霓虹防线战斗画面" aria-describedby="flightHelp"></canvas>
+  <div class="shade"></div>
+  <header class="top">
+    <div class="brand"><img src="icon.svg" alt=""><div><b>NEON BREACH</b><small>霓虹防线</small></div></div>
+    <div class="tools">
+      <button id="sound" aria-label="开启音效" aria-pressed="false">音效：关</button>
+      <button id="pause" class="inrun" aria-label="暂停" aria-keyshortcuts="Escape P" title="暂停 · Esc / P">Ⅱ</button>
+    </div>
+  </header>
+
+  <div class="signals inrun">
+    <section class="hud" aria-label="战况">
+      <div class="vitals">
+        <div><span>机体</span><b id="hp"></b></div>
+        <div class="meter"><i id="health"></i></div><small id="stats"></small>
+      </div>
+      <div class="sector">
+        <small id="sectorNo"></small><b id="sectorName"></b><span id="distance"></span>
+        <div class="track"><i id="progress"></i></div>
+      </div>
+      <div class="score"><small>得分</small><b id="score">0</b><span id="combo"></span></div>
+    </section>
+    <div id="boss" class="boss" hidden><span id="bossName"></span><div class="meter"><i id="bossHp"></i></div></div>
+    <div id="operation" class="operation" hidden><b id="opName"></b><span id="opHint"></span></div>
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="controls inrun">
+    <div class="touch" role="group" aria-label="点按选位，长按左右贴边">
+      <button id="left" aria-label="向左，长按贴边" aria-keyshortcuts="ArrowLeft A"><span aria-hidden="true">‹</span></button>
+      <button id="center" aria-label="回到中线" aria-keyshortcuts="ArrowDown S">中线</button>
+      <button id="right" aria-label="向右，长按贴边" aria-keyshortcuts="ArrowRight D"><span aria-hidden="true">›</span></button>
+    </div>
+    <div class="bottom">
+      <p id="hint">拖动编队穿过发光门 · 自动射击</p>
+      <div class="combatActions">
+        <button id="finisher" hidden aria-keyshortcuts="F" aria-label="破阵" aria-describedby="momentum"><span>破阵 <kbd>F</kbd></span><b id="momentum">0%</b></button>
+        <button id="pulse" aria-keyshortcuts="Space" aria-label="超载" aria-describedby="charge"><span>超载 <kbd>空格</kbd></span><b id="charge">30%</b></button>
+      </div>
+    </div>
+  </div>
+  <span id="flightHelp" class="sr">轻点战场选位，拖动微调，自动射击。A、D 或左右方向键横移，S 或下方向键回到中线。空格超载，F 破阵，Esc 暂停。</span>
+  <span id="controlStatus" class="sr" role="status" aria-live="polite" aria-atomic="true"></span>
+
+  <section id="menu" class="menu" aria-label="控制台">
+    <p class="eyebrow">机群突围　/　街机射击</p>
+    <h1>霓虹<span>防线</span></h1>
+    <p class="wordmark">N E O N &nbsp; B R E A C H</p>
+    <p class="intro">拦截、破阵、觉醒，再决定要不要追击。<br>在天亮前，击破三座城市的守门核心。</p>
+    <div class="actions"><button id="campaign" class="primary">开始战役</button><button id="endless">无尽战线</button></div>
+    <button id="rift"><b>裂隙行动</b><span>自选航线 · 六种契约</span><small id="riftBest">新模式</small></button>
+    <button id="daily"><b>每日挑战</b><span id="dailyName"></span><small id="dailyBest"></small></button>
+    <div class="actions minor"><button id="base">整备舱</button><button id="records">战斗记录</button><button id="guide">玩法</button></div>
+  </section>
+  <aside class="dossier panel" aria-label="战役路线">
+    <small>行动路线 / CAMPAIGN</small>
+    <ol><li><span>01</span><b>雨港高架</b></li><li><span>02</span><b>赤砂熔区</b></li><li><span>03</span><b>极光核心</b></li></ol>
+    <div><span>本地最佳</span><b id="best">0</b></div>
+  </aside>
+  <footer class="menubottom"><span class="keysHint">← → / A D 横移</span><span>轻点选位 · 拖动微调</span><span>自动射击</span></footer>
+  <section id="dialog" class="dialog" hidden>
+    <div class="modal panel" role="dialog" aria-modal="true" aria-labelledby="dtitle" aria-describedby="dbody" tabindex="-1">
+      <p class="eyebrow" id="dkicker"></p><h2 id="dtitle"></h2><p id="dbody"></p><div id="doptions"></div>
+    </div>
+  </section>
+  <noscript>请开启 JavaScript 以开始游戏。</noscript>
+</main>
+</body>
+</html>
